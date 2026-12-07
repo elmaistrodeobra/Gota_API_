@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Gota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/acceso.css" rel="stylesheet">
+</head>
+<body class="gota-body d-flex flex-column justify-content-center align-items-center py-4">
+
+    <video class="gota-video-fondo" autoplay loop muted playsinline>
+        <source src="img/fondo_puntos.mp4" type="video/mp4">
+    </video>
+
+    <img class="gota-ajolote-fondo" src="img/fondo_login.png" alt="Ajolote Gota en el fondo">
+
+    <header class="visually-hidden">
+        <p>Bienvenido a Gota</p>
+    </header>
+
+    <main class="container gota-capa-principal">
+        <section class="gota-login-card text-center" aria-label="Panel de acceso a Gota">
+            <div class="gota-avatar-container" aria-hidden="true">
+                <div class="gota-avatar-icon"></div>
+            </div>
+
+            <h1 class="h3 fw-bold mb-1">¡Bienvenido a Gota!</h1>
+            <p class="small mb-3 gota-texto-claro">
+                Panel de Acceso · ¿No tienes cuenta? <a href="registro.html" class="gota-link-claro fw-bold">Regístrate aquí</a>
+            </p>
+
+
+            <div id="contenidoAcceso">
+                <div id="panel-login">
+                    <form id="formLogin" novalidate>
+                        <div class="mb-3">
+                            <label for="inputUser" class="visually-hidden">Nombre de usuario</label>
+                            <input type="text" class="form-control gota-input-acceso" id="inputUser" name="inputUser" placeholder="Nombre de usuario" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPass" class="visually-hidden">Contraseña</label>
+                            <input type="password" class="form-control gota-input-acceso" id="inputPass" name="inputPass" placeholder="Contraseña" required>
+                        </div>
+
+                        <button type="submit" class="btn gota-btn-rosa w-100 mt-1">
+                            Ingresar al Sistema
+                        </button>
+
+                        <div id="alertaLogin" class="d-none" role="alert"></div>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="gota-demo-tip p-2 mt-3 text-center">
+                Demo: <strong>gota_demo</strong> / <code>123</code> · Admin: <strong>admin</strong> / <code>admin123</code>
+            </div>
+        </section>
+    </main>
+
+    <footer class="visually-hidden">
+        <p>Gota · Prototipo web responsivo</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
