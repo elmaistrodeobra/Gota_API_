@@ -1,0 +1,113 @@
+/* css/inventario.css - Estilos propios de inventario.html (Inventario y fondos) */
+
+.gota-fondo-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid var(--gota-azul-borde);
+    border-radius: var(--gota-radio-card);
+    box-shadow: var(--gota-sombra-suave);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gota-fondo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+.gota-fondo-equipado {
+    border-color: var(--gota-exito);
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.28), var(--gota-sombra-suave);
+}
+
+.gota-fondo-preview {
+    height: 175px;
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 2px solid rgba(117, 185, 212, 0.45);
+}
+
+.gota-badge-especial {
+    background-color: var(--gota-rosa-pastel);
+    color: var(--gota-rosa-texto);
+    border: 1px solid var(--gota-rosa-fuerte);
+}
+
+/* ---------- Carrusel de fondos ---------- */
+.gota-carrusel-wrap {
+    position: relative;
+}
+
+.gota-carrusel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+}
+
+.gota-carrusel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.gota-carrusel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+}
+
+.gota-carrusel-item {
+    flex: 0 0 85%;
+    max-width: 320px;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 576px) {
+    .gota-carrusel-item {
+        flex-basis: 300px;
+    }
+}
+
+.gota-carrusel-btn {
+    position: absolute;
+    top: 40%;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--gota-azul-oscuro);
+    background-color: var(--gota-blanco);
+    border: 2px solid var(--gota-azul-borde);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.gota-carrusel-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+}
+
+.gota-carrusel-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.gota-carrusel-prev { left: -6px; }
+.gota-carrusel-next { right: -6px; }
+
+/* Antes eran estilos en línea (style="...") */
+.gota-navbar {
+    background-color: var(--gota-azul-oscuro);
+}
+
+.gota-texto-suave {
+    color: var(--gota-texto-suave);
+}
