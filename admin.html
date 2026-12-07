@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gota | Panel de Administradores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/admin.css" rel="stylesheet">
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="video-background">
+        <source src="img/fondo_puntos.mp4" type="video/mp4">
+    </video>
+
+    <a href="index.html" class="btn-regresar-inicio" title="Cerrar sesión y regresar al inicio" onclick="cerrarSesionGota(); return false;">
+        <img src="img/Button.png" alt="Regresar al Inicio">
+    </a>
+
+    <main class="contenedor-admin">
+
+        <h1 class="visually-hidden">Panel de administradores de Gota</h1>
+
+        <header class="header-titulo-admin">
+            <img src="img/Brillitos.png" alt="Destello izquierdo" class="brillito-titulo-izq">
+            <img src="img/Frame 50.png" alt="¡Bienvenido al Panel de Administradores!" class="titulo-panel">
+            <img src="img/brillitos2.png" alt="Destello derecho" class="brillito-titulo-der">
+        </header>
+
+        <div class="seccion-bienvenida">
+            <img src="img/f1.png" alt="Mascota Admin" class="mascota-admin">
+            <img src="img/Frame 60.png" alt="¡Hola, señor admin! Veamos cómo le va a nuestros usuarios en su ahorro!" class="globo-saludo">
+        </div>
+
+        <section class="caja-resumen" aria-label="Resumen de usuarios con mejor y peor ahorro">
+            <img src="img/Frame 65.png" alt="Resumen..." class="etiqueta-resumen">
+
+            <div class="fila-tarjetas">
+
+                <article class="tarjeta-usuario tarjeta-mejor">
+                    <img src="img/¡Mejor Ahorro!.png" alt="¡Mejor Ahorro!" class="header-tarjeta">
+
+                    <div class="info-usuario-fila">
+                        <img src="img/Test Account.png" alt="Avatar Mejor" class="avatar-usuario">
+                        <div class="pildora-nombre" id="nombreMejor">
+                            Sin registros
+                        </div>
+                    </div>
+
+                    <div class="caja-metricas">
+                        <div class="textos-metricas">
+                            <div class="metrica-azul">
+                                Litros consumidos: <span id="litrosMejor">0</span>L
+                            </div>
+                            <div class="metrica-rosa">
+                                Días de Racha: <span id="rachaMejor">0</span>
+                            </div>
+                        </div>
+                        <span class="icono-gota-metrica" aria-hidden="true">💧</span>
+                    </div>
+
+                    <img src="img/f3.png" alt="Decoración Foca" class="sticker-foca-izq">
+                    <img src="img/brillitos2.png" alt="Destello" class="sticker-brillito-mejor">
+                </article>
+
+                <article class="tarjeta-usuario tarjeta-peor">
+                    <img src="img/Close.png" alt="Alerta" class="sticker-tacha">
+                    <img src="img/f6.png" alt="Decoración Foca Lentes" class="sticker-foca-der">
+
+                    <img src="img/¡Peor Ahorro!.png" alt="¡Peor Ahorro!" class="header-tarjeta">
+
+                    <div class="info-usuario-fila">
+                        <img src="img/Test Account (1).png" alt="Avatar Peor" class="avatar-usuario">
+                        <div class="pildora-nombre" id="nombrePeor">
+                            Sin registros
+                        </div>
+                    </div>
+
+                    <div class="caja-metricas">
+                        <div class="textos-metricas">
+                            <div class="metrica-roja">
+                                Litros consumidos: <span id="litrosPeor">0</span>L
+                            </div>
+                            <div class="metrica-roja">
+                                Días de Racha: <span id="rachaPeor">0</span>
+                            </div>
+                        </div>
+                        <span class="icono-gota-metrica" aria-hidden="true">💧</span>
+                    </div>
+                </article>
+
+                <!-- ➡️ ENLACE PARA PASAR A LA OTRA PANTALLA DE ESTADÍSTICAS -->
+                <div class="zona-ver-mas">
+                    <a href="#listaUsuarios" class="enlace-estadisticas" title="Ver la lista completa de usuarios">
+                        <img src="img/Scroll Up.png" alt="Ver más" class="img-flecha">
+                        <img src="img/Frame 63 (1).png" alt="Ver la lista completa de usuarios" class="img-lbl-estadisticas">
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="caja-listado" id="listaUsuarios" aria-labelledby="tituloListado">
+            <h2 class="h4 fw-bold text-center mb-3" id="tituloListado">Lista de usuarios</h2>
+
+            <label for="buscarUsuario" class="visually-hidden">Buscar usuario</label>
+            <input type="search" id="buscarUsuario" class="form-control mb-3" placeholder="Buscar por nombre de usuario">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle bg-white mb-0">
+                    <caption class="visually-hidden">Usuarios registrados con su consumo, racha y estado</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Consumo</th>
+                            <th scope="col">Racha</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoUsuarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="visually-hidden">
+        <p>Gota · Prototipo web responsivo</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
