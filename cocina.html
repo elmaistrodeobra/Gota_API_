@@ -1,11 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gota | La Cocina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module" src="img/model-viewer.min.js"></script>
+
+    <link href="css/cocina.css" rel="stylesheet">
 </head>
 <body>
+
+<div id="pantallaCarga" class="pantalla-carga">
+    <div class="contenido-carga-vertical">
+        <img src="img/caminar_carga.gif" alt="Gota Caminando" class="gif-caminando-centrado">
+        <div class="texto-consejo-centrado">
+            <p id="textoConsejo">Cargando consejo...</p>
+        </div>
+    </div>
+</div>
+
+    <h1 class="visually-hidden">La cocina de Gota</h1>
+
+    <div class="cocina-bg"></div>
     
+    <div class="mascota-container">
+        <div id="contenedor-3d">
+            <model-viewer 
+                id="visorMascota"
+                src="img/GotaAnimadaPose1.glb" 
+                alt="Modelo 3D de Gota Mascota" 
+                camera-controls 
+                camera-orbit="0deg 75deg 105%"
+                interaction-prompt="none"
+                autoplay
+                animation-name="*"
+                ar>
+            </model-viewer>
+        </div>
+
+        <div id="contenedor-gif">
+            <img id="gif-comer" src="" alt="Gota Comiendo" class="gif-mascota">
+        </div>
+    </div>
+
+    <div class="mesa-bg"></div>
+
+    <main class="interface-layer">
+        <div class="contenedor-menu-flotante">
+            <a href="#" class="btn-perfil" title="Perfil (próximamente)" onclick="avisoProximamente(event)">
+                <img src="img/Logo_perfil.png" alt="Perfil" class="icono-btn-perfil">
+            </a>
+
+            <button type="button" class="btn-abrir-menu" onclick="toggleMenu()" aria-label="Abrir menú">
+                <img src="img/Menu.png" alt="Menú" class="icono-btn-menu">
+            </button>
+
+            <div id="cuadroMenu" class="cuadro-menu-desplegable">
+                <button type="button" class="btn-cerrar-menu" onclick="toggleMenu()" aria-label="Cerrar menú">
+                    <img src="img/Salir.png" alt="Cerrar" class="icono-cerrar">
+                </button>
+
+                <div class="opciones-menu">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                        <img src="img/btn_menu_principal.png" alt="Principal" class="btn-opcion-menu">
+                    </a>
+
+                    <a href="#" onclick="avisoProximamente(event)">
+                        <img src="img/btn_menu_ajustes.png" alt="Ajustes" class="btn-opcion-menu">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <header class="barra-superior">
+            <a href="#" title="Tienda (próximamente)" class="seccion-barra" onclick="avisoProximamente(event)">
+                <img src="img/newtienda.png" alt="Tienda" class="img-tienda">
+            </a>
+
+            <div class="seccion-barra">
+                <img src="img/gotamoneda.png" alt="Monedas" class="img-moneda">
+                <span class="texto-barra" data-gota-monedas>$0.00</span>
+            </div>
+            
+            <div class="seccion-barra">
+                <img src="img/Estadocorazon.png" alt="Estado" class="img-corazon">
+                <span class="texto-barra" data-gota-estado>Zen</span>
+            </div>
+        </header>
+
+        <a class="btn-volver" href="dashboard.html">⬅ Volver al Dashboard</a>
+
+        <div id="contador-bloqueo" class="contador-bloqueo">
+            ⏳ Próxima comida en: <span id="tiempo-reloj">00:00:00</span>
+        </div>
+
+        <div class="carrusel-comida">
+            <button type="button" class="btn-flecha" onclick="cambiarComida(-1)" title="Anterior" aria-label="Platillo anterior">
+                <img src="img/d_izquierda.png" alt="Anterior">
+            </button>
+
+            <img id="item-comida" src="img/comida.png" alt="Comida" class="img-comida" onclick="alimentarMascota()">
+
+            <button type="button" class="btn-flecha" onclick="cambiarComida(1)" title="Siguiente" aria-label="Platillo siguiente">
+                <img src="img/d_derecha.png" alt="Siguiente">
+            </button>
+        </div>
+    </main>
+
+    <footer class="visually-hidden">
+        <p>Gota · Prototipo web responsivo</p>
+    </footer>
+
+    <audio id="musica-fondo" loop>
+        <source src="img/cocina_sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Modal de confirmación para cerrar sesión (simulada) -->
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloModalSalir" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="tituloModalSalir">Cerrar sesión</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Quieres salir del prototipo y volver a la pantalla de acceso?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger fw-bold" onclick="cerrarSesionGota()">Sí, salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cocina.js"></script>
+
 </body>
 </html>

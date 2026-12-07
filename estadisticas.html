@@ -1,11 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gota | Estadísticas y Registro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="css/estadisticas.css" rel="stylesheet">
 </head>
 <body>
-    
+
+    <div id="pantallaCarga" class="pantalla-carga">
+        <div class="contenido-carga-vertical">
+            <img src="img/caminar_carga.gif" alt="Gota Caminando" class="gif-caminando-centrado">
+            <div class="texto-consejo-centrado">
+                <p id="textoConsejo">Cargando consejo...</p>
+            </div>
+        </div>
+    </div>
+
+    <video autoplay loop muted playsinline class="video-background">
+        <source src="img/fondo_puntos.mp4" type="video/mp4">
+    </video>
+
+    <div class="contenedor-menu-flotante">
+        <a href="#" class="btn-perfil" title="Perfil (próximamente)" onclick="avisoProximamente(event)">
+            <img src="img/Logo_perfil.png" alt="Perfil" class="icono-btn-perfil">
+        </a>
+
+        <button type="button" class="btn-abrir-menu" onclick="toggleMenu()" aria-label="Abrir menú">
+            <img src="img/Menu.png" alt="Menú" class="icono-btn-menu">
+        </button>
+
+        <div id="cuadroMenu" class="cuadro-menu-desplegable">
+            <button type="button" class="btn-cerrar-menu" onclick="toggleMenu()" aria-label="Cerrar menú">
+                <img src="img/Salir.png" alt="Cerrar" class="icono-cerrar">
+            </button>
+
+            <div class="opciones-menu">
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                    <img src="img/btn_menu_principal.png" alt="Principal" class="btn-opcion-menu">
+                </a>
+
+                <a href="#" onclick="avisoProximamente(event)">
+                    <img src="img/btn_menu_ajustes.png" alt="Ajustes" class="btn-opcion-menu">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <header class="barra-superior">
+        <a href="#" title="Tienda (próximamente)" class="seccion-barra" onclick="avisoProximamente(event)">
+            <img src="img/newtienda.png" alt="Tienda" class="img-tienda">
+        </a>
+
+        <div class="seccion-barra">
+            <img src="img/gotamoneda.png" alt="Monedas" class="img-moneda">
+            <span class="texto-barra" data-gota-monedas>$0.00</span>
+        </div>
+
+        <div class="seccion-barra">
+            <img src="img/Estadocorazon.png" alt="Estado" class="img-corazon">
+            <span class="texto-barra" data-gota-estado>Zen</span>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <h1>Estadísticas de Consumo</h1>
+        
+        <a href="dashboard.html" class="btn-volver">⬅ Volver al Dashboard</a>
+
+        <h2>Registrar consumo de agua</h2>
+        <p>Meta diaria del hogar: <strong data-gota-meta>100 L</strong></p>
+
+        <form id="formConsumo" novalidate>
+            <p>Selecciona una actividad:</p>
+            <label for="actividad" class="visually-hidden">Actividad realizada</label>
+            <select name="actividad" id="actividad" required>
+                <option value="">Selecciona una actividad</option>
+            </select>
+            <br><br>
+            <button type="button" onclick="lanzarAlerta(event)">
+                Enviar Reporte
+            </button>
+        </form>
+
+        <hr class="separador-seccion">
+
+        <h2>Historial de Consumo</h2>
+        <div class="row g-2 mb-3">
+            <div class="col-12 col-md-7">
+                <label for="buscarHistorial" class="visually-hidden">Buscar en el historial</label>
+                <input type="search" id="buscarHistorial" class="form-control" placeholder="Buscar por actividad, fecha o litros">
+            </div>
+            <div class="col-12 col-md-5">
+                <label for="filtroActividad" class="visually-hidden">Filtrar por actividad</label>
+                <select id="filtroActividad" class="form-select">
+                    <option value="todas">Todas las actividades</option>
+                </select>
+            </div>
+        </div>
+        <ul id="listaHistorial">
+            <li id="sinRegistros">Aún no tienes registros. ¡Comienza a ahorrar agua!</li>
+        </ul>
+    </main>
+
+    <footer class="visually-hidden">
+        <p>Gota · Prototipo web responsivo</p>
+    </footer>
+
+    <audio id="musica-fondo" loop>
+        <source src="img/estadisticas_sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Modal de confirmación para cerrar sesión (simulada) -->
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloModalSalir" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="tituloModalSalir">Cerrar sesión</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Quieres salir del prototipo y volver a la pantalla de acceso?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger fw-bold" onclick="cerrarSesionGota()">Sí, salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/estadisticas.js"></script>
+
 </body>
 </html>

@@ -1,11 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gota | El Baño</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="img/model-viewer.min.js"></script>
+
+    <link href="css/bano.css" rel="stylesheet">
 </head>
 <body>
-    
+
+    <div id="pantallaCarga" class="pantalla-carga">
+        <div class="contenido-carga-vertical">
+            <img src="img/caminar_carga.gif" alt="Gota Caminando" class="gif-caminando-centrado">
+            <div class="texto-consejo-centrado">
+                <p id="textoConsejo">Cargando consejo...</p>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="visually-hidden">El baño de Gota</h1>
+
+    <div class="bano-bg"></div>
+
+    <main class="interface-layer">
+        
+        <a href="dashboard.html" class="btn-volver interactivo" title="Volver al Dashboard">⬅ Volver</a>
+
+        <div id="reloj-flotante" class="contenedor-reloj interactivo">
+            <span aria-hidden="true">💧</span>
+            <span id="texto-tiempo" class="texto-reloj">05:00</span>
+            <button type="button" class="btn-detener" onclick="detenerBano()">Detener</button>
+        </div>
+
+        <div class="zona-bano interactivo">
+            <img id="animacion-gota" src="img/GotaBañada.gif" class="gif-bano" alt="Gota bañándose">
+            <model-viewer id="visorBano" class="mascota-bano" src="img/GotaAnimadaPose1.glb" alt="Gota en el baño" camera-orbit="0deg 75deg 105%" interaction-prompt="none" autoplay animation-name="*"></model-viewer>
+            
+            <img id="tina-boton" src="img/Tina.png" class="img-tina" alt="Tina de baño: presiona para iniciar el baño" role="button" tabindex="0" onclick="iniciarBano()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); iniciarBano(); }">
+        </div>
+
+        <div class="contenedor-menu-flotante interactivo">
+            <a href="#" class="btn-perfil" title="Perfil (próximamente)" onclick="avisoProximamente(event)">
+                <img src="img/Logo_perfil.png" alt="Perfil" class="icono-btn-perfil">
+            </a>
+            <button type="button" class="btn-abrir-menu" onclick="toggleMenu()" aria-label="Abrir menú">
+                <img src="img/Menu.png" alt="Menú" class="icono-btn-menu">
+            </button>
+
+            <div id="cuadroMenu" class="cuadro-menu-desplegable">
+                <button type="button" class="btn-cerrar-menu" onclick="toggleMenu()" aria-label="Cerrar menú">
+                    <img src="img/Salir.png" alt="Cerrar" class="icono-cerrar">
+                </button>
+
+                <div class="opciones-menu">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                        <img src="img/btn_menu_principal.png" alt="Principal" class="btn-opcion-menu">
+                    </a>
+                    <a href="#" onclick="avisoProximamente(event)">
+                        <img src="img/btn_menu_ajustes.png" alt="Ajustes" class="btn-opcion-menu">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <header class="barra-superior interactivo">
+            <a href="#" class="seccion-barra" title="Tienda (próximamente)" onclick="avisoProximamente(event)">
+                <img src="img/newtienda.png" alt="Tienda" class="img-tienda">
+            </a>
+            <div class="seccion-barra">
+                <img src="img/gotamoneda.png" alt="Monedas" class="img-moneda">
+                <span class="texto-barra" data-gota-monedas>$0.00</span>
+            </div>
+            <div class="seccion-barra">
+                <img src="img/Estadocorazon.png" alt="Estado" class="img-corazon">
+                <span class="texto-barra" data-gota-estado>Zen</span>
+            </div>
+        </header>
+
+        <nav class="bottom-nav-bar interactivo" aria-label="Módulos de Gota">
+            <a href="dashboard.html" class="enlace-icono" title="Ir al Dashboard">
+                <img src="img/Buttonbaño.png" alt="Dashboard" class="icono-menu">
+            </a>
+            <a href="#" class="enlace-icono" title="Estás en el Baño" aria-current="page">
+                <img src="img/Buttonbaño.png" alt="Baño" class="icono-menu">
+            </a>
+            <a href="cocina.html" class="enlace-icono" title="Ir a la Cocina">
+                <img src="img/Cocina.png" alt="Cocina" class="icono-menu">
+            </a>
+            <a href="inventario.html" class="enlace-icono" title="Ir al Armario">
+                <img src="img/Armario.png" alt="Armario" class="icono-menu">
+            </a>
+        </nav>
+
+    </main>
+
+    <footer class="visually-hidden">
+        <p>Gota · Prototipo web responsivo</p>
+    </footer>
+
+    <audio id="audio-bano" loop>
+        <source src="img/dashboard_sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Modal de confirmación para cerrar sesión (simulada) -->
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloModalSalir" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="tituloModalSalir">Cerrar sesión</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Quieres salir del prototipo y volver a la pantalla de acceso?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger fw-bold" onclick="cerrarSesionGota()">Sí, salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bano.js"></script>
+
 </body>
 </html>
