@@ -1,0 +1,476 @@
+/* css/bano.css - Estilos propios de bano.html (El baño de Gota) */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.bano-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../img/Baño.png");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.interface-layer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; 
+}
+
+.interactivo {
+    pointer-events: auto;
+}
+
+.btn-volver {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.2s, background-color 0.2s;
+    z-index: 1000; 
+}
+
+.btn-volver:hover {
+    transform: scale(1.05);
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.zona-bano {
+    position: absolute;
+    bottom: 3%;       
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.img-tina {
+    position: absolute;
+    bottom: 0;
+    width: 1680px;      
+    height: auto;
+    z-index: 7;        
+    cursor: pointer;
+    transition: transform 0.2s;
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.15));
+}
+
+.img-tina:hover {
+    transform: scale(1.02);
+}
+
+.gif-bano {
+    position: absolute;
+    bottom: 380px;      
+    right: -40%;        
+    width: 850px;      
+    height: auto;
+    z-index: 6;        
+    display: none;     
+}
+
+
+.contenedor-reloj {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #3498db;
+    padding: 10px 25px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.texto-reloj {
+    font-size: 2rem;
+    color: #2c3e50;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.btn-detener {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-detener:hover {
+    background-color: #c0392b;
+}
+
+.contenedor-menu-flotante {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 200; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.btn-perfil, .btn-abrir-menu {
+    transition: transform 0.2s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.btn-perfil:hover, .btn-abrir-menu:hover { transform: scale(1.1); }
+.icono-btn-perfil, .icono-btn-menu { width: 60px; height: 60px; object-fit: contain; }
+
+.barra-superior {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 750px;
+    height: 60px;
+    background: rgba(92, 133, 208, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    z-index: 100;
+    padding: 0 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.seccion-barra { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.img-tienda { height: 70px; width: auto; object-fit: contain; cursor: pointer; transition: transform 0.2s; }
+.img-tienda:hover { transform: scale(1.1); }
+.img-moneda { height: 85px; width: auto; object-fit: contain; }
+.img-corazon { height: 45px; width: auto; object-fit: contain; }
+.texto-barra { font-size: 1.7rem; color: #ffffff; font-weight: bold; letter-spacing: 1px; }
+
+.bottom-nav-bar {
+    position: absolute;
+    bottom: 25px; 
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; 
+    background: rgba(255, 255, 255, 0.2); 
+    padding: 12px 25px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    z-index: 100;
+}
+
+.enlace-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;        
+    height: 70px;       
+    background-color: #ffffff; 
+    border-radius: 50%;  
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.2s;
+    text-decoration: none;
+}
+.enlace-icono:hover { transform: scale(1.1); }
+.icono-menu { width: 65px; height: 65px; object-fit: contain; display: block; }
+
+.pantalla-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #e0f7fa;
+    background-image: radial-gradient(circle, #ffffff 0%, #e8f9fb 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+}
+
+.contenido-carga-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.gif-caminando-centrado {
+    width: 850px; 
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto -10px auto;
+    filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.1));
+}
+
+.texto-consejo-centrado {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+#textoConsejo {
+    font-size: 1.2rem; 
+    color: #1a252f;
+    line-height: 1.6;
+    font-weight: bold;
+    margin: 0;
+}
+
+.carga-oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Menú desplegable (igual que en cocina y dashboard) */
+.cuadro-menu-desplegable {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px) scale(0.95);
+    transform-origin: top left;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cuadro-menu-desplegable.activo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.btn-cerrar-menu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.icono-cerrar {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.opciones-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin-top: 25px;
+    align-items: center;
+}
+
+.btn-opcion-menu {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-opcion-menu:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 575.98px) {
+    .cuadro-menu-desplegable {
+        top: 56px;
+    }
+}
+
+/* Gota en 3D cuando no se está bañando: ocupa la misma caja que el GIF del baño */
+.mascota-bano {
+    position: absolute;
+    bottom: 380px;
+    right: -40%;
+    width: 850px;
+    aspect-ratio: 800 / 450;
+    background-color: transparent !important;
+    z-index: 6;
+    display: block;
+    pointer-events: auto;
+}
+
+@media (max-width: 991.98px) {
+    .mascota-bano { width: 680px; bottom: 304px; }
+}
+
+@media (max-width: 575.98px) {
+    .mascota-bano { width: 470px; bottom: 210px; }
+}
+
+/* ---------- Ajustes responsivos (solo tamaños y posiciones) ---------- */
+
+/* Tablet y móvil: la barra superior se corre a la derecha para no chocar con los botones de perfil y menú */
+@media (max-width: 991.98px) {
+    .barra-superior {
+        left: 100px;
+        transform: none;
+        width: calc(100% - 120px);
+    }
+    .texto-barra { font-size: 1.3rem; }
+    .img-tienda { height: 55px; }
+    .img-moneda { height: 65px; }
+    .img-corazon { height: 38px; }
+
+    /* El botón de volver baja un poco para no quedar debajo de la barra */
+    .btn-volver { top: 90px; right: 20px; }
+
+    .img-tina { width: 1344px; }
+    .gif-bano { width: 680px; bottom: 304px; }
+}
+
+/* Móvil */
+@media (max-width: 575.98px) {
+    .contenedor-menu-flotante { top: 10px; left: 10px; }
+    .icono-btn-perfil,
+    .icono-btn-menu { width: 46px; height: 46px; }
+
+    .barra-superior {
+        top: 10px;
+        left: 68px;
+        width: calc(100% - 78px);
+        height: auto;
+        padding: 8px 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 8px;
+        border-radius: 22px;
+        justify-items: start;
+    }
+    .seccion-barra { gap: 6px; }
+    .texto-barra { font-size: 1rem; letter-spacing: 0; }
+    .img-tienda { height: 40px; }
+    .img-moneda { height: 44px; }
+    .img-corazon { height: 28px; }
+
+    .btn-volver { top: 120px; right: 10px; padding: 8px 12px; font-size: 0.85rem; }
+    .contenedor-reloj { top: 170px; padding: 8px 14px; gap: 8px; }
+    .texto-reloj { font-size: 1.5rem; }
+    .btn-detener { padding: 6px 12px; font-size: 0.9rem; }
+
+    .img-tina { width: 920px; }
+    .gif-bano { width: 470px; bottom: 210px; }
+
+    .bottom-nav-bar { bottom: 16px; gap: 10px; padding: 8px 12px; }
+    .enlace-icono { width: 56px; height: 56px; }
+    .icono-menu { width: 50px; height: 50px; }
+
+    #textoConsejo { font-size: 1rem; }
+}
+
+/* ---------- Tamaño y centrado del baño: la tina y Gota quedan al centro y caben en pantalla ---------- */
+.zona-bano {
+    --tina-w: min(54vw, 720px);
+    width: 100%;
+    max-width: none;
+    height: calc(var(--tina-w) * 0.7111);
+}
+
+.img-tina {
+    width: var(--tina-w);
+    height: auto;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    bottom: 0;
+}
+
+.gif-bano,
+.mascota-bano {
+    width: calc(var(--tina-w) * 0.5);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    left: 50%;
+    right: auto;
+    bottom: 28%;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 991.98px) {
+    .zona-bano { --tina-w: min(72vw, 600px); }
+}
+
+@media (max-width: 575.98px) {
+    .zona-bano { --tina-w: min(90vw, 380px); }
+}
+
+/* Resumen que se muestra al terminar el baño (ventana de SweetAlert) */
+.bano-resumen-tiempo {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.bano-resumen-litros {
+    font-size: 1.4rem;
+    color: #2980b9;
+    font-weight: bold;
+    margin: 10px 0;
+}
